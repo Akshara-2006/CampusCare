@@ -1,0 +1,1179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CampusCare — Report it. Track it. Fix it.</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Friendly Rounded Google Fonts: Quicksand & Nunito -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800&family=Quicksand:wght@600;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cream: '#FFFDF7',
+                        lavender: '#E9DDF8',
+                        babyblue: '#DCEEFF',
+                        peach: '#FFE2D1',
+                        mint: '#DDF3E4',
+                        softyellow: '#FFF1C9',
+                        navy: '#34364A',
+                        muted: '#686B82',
+                        purewhite: '#FFFFFF',
+                        accentLavender: '#8B6EC9',
+                        accentBlue: '#4A8FD9',
+                        accentPeach: '#E07A4B',
+                        accentMint: '#3E9E63',
+                        accentYellow: '#C99310'
+                    },
+                    fontFamily: {
+                        heading: ['Quicksand', 'sans-serif'],
+                        body: ['Nunito', 'sans-serif']
+                    },
+                    boxShadow: {
+                        soft: '0 8px 24px -4px rgba(52, 54, 74, 0.06)',
+                        float: '0 12px 28px -4px rgba(224, 122, 75, 0.30)'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            background-color: #FFFDF7;
+            color: #34364A;
+            font-family: 'Nunito', sans-serif;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+        h1, h2, h3, h4, .font-heading {
+            font-family: 'Quicksand', sans-serif;
+        }
+        .pastel-card {
+            border-radius: 24px;
+            border: 2px solid #FFFFFF;
+            transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.22s ease;
+        }
+        .pastel-card-interactive:hover {
+            transform: translateY(-2px);
+        }
+        .pill-btn {
+            transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.18s ease, border-color 0.18s ease;
+        }
+        .pill-btn:active {
+            transform: scale(0.95);
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(28px) scale(0.98); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .animate-slide-up {
+            animation: slideUp 0.26s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        @keyframes floatPoints {
+            0% { opacity: 1; transform: translate(-50%, 0) scale(0.9); }
+            60% { opacity: 1; transform: translate(-50%, -26px) scale(1.08); }
+            100% { opacity: 0; transform: translate(-50%, -44px) scale(1); }
+        }
+        .floating-pts {
+            position: fixed;
+            pointer-events: none;
+            z-index: 60;
+            animation: floatPoints 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        @keyframes confettiFall {
+            0% { opacity: 1; transform: translateY(-10px) rotate(0deg); }
+            100% { opacity: 0; transform: translateY(220px) rotate(360deg); }
+        }
+        .confetti-piece {
+            position: absolute;
+            width: 9px;
+            height: 9px;
+            border-radius: 3px;
+            animation: confettiFall 1.5s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="bg-cream text-navy min-h-screen flex justify-center">
+
+    <!-- Main Mobile-First App Shell (Max 480px centered on desktop, full width on mobile) -->
+    <div class="w-full max-w-[480px] min-h-screen bg-cream relative pb-28 px-4 pt-5">
+
+        <!-- 1. TOP COMPANION HEADER -->
+        <header class="flex items-center justify-between gap-2 mb-4">
+            <div class="flex items-center gap-2.5 min-w-0">
+                <!-- Cute Custom CampusCare SVG Badge -->
+                <div class="w-11 h-11 rounded-2xl bg-lavender border-2 border-purewhite shadow-soft flex items-center justify-center flex-shrink-0">
+                    <svg width="26" height="26" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M5 16L18 7L31 16" stroke="#34364A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+                        <rect x="8" y="15" width="20" height="14" rx="4" fill="#FFF1C9" stroke="#34364A" stroke-width="2.4"/>
+                        <path d="M15 29V23C15 21.8954 15.8954 21 17 21H19C20.1046 21 21 21.8954 21 23V29" fill="#FFE2D1" stroke="#34364A" stroke-width="2.2"/>
+                        <circle cx="18" cy="13.5" r="2" fill="#8B6EC9"/>
+                    </svg>
+                </div>
+                <div class="truncate">
+                    <h1 class="text-lg font-bold tracking-tight text-navy leading-tight">CampusCare</h1>
+                    <p class="text-[11px] font-bold text-accentLavender truncate">Report it. Track it. Fix it.</p>
+                </div>
+            </div>
+
+            <!-- Interactive Care Points & Rank Pill -->
+            <button id="openPointsModalBtn" type="button" class="pill-btn flex items-center gap-2 px-3 py-1.5 rounded-full bg-softyellow border-2 border-purewhite shadow-soft flex-shrink-0 hover:bg-peach">
+                <span class="w-6 h-6 rounded-full bg-purewhite flex items-center justify-center text-accentYellow">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="#C99310" stroke="#34364A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+                    </svg>
+                </span>
+                <div class="text-left leading-none">
+                    <div id="headerPointsText" class="text-xs font-extrabold text-navy">120 pts</div>
+                    <div id="headerRankText" class="text-[10px] font-bold text-accentPeach mt-0.5">Campus Helper</div>
+                </div>
+            </button>
+        </header>
+
+        <!-- 2. FRIENDLY GREETING & LIVE SUMMARY BANNER -->
+        <section class="pastel-card bg-mint p-4 shadow-soft mb-4">
+            <div class="flex items-center justify-between gap-3">
+                <div class="flex-1">
+                    <h2 class="text-base font-bold text-navy leading-snug">
+                        Hey Ananya! Spotted a broken fan or leaky tap?
+                    </h2>
+                    <p class="text-xs font-semibold text-muted mt-1 leading-relaxed">
+                        Let’s get it fixed together and earn Care Points!
+                    </p>
+                </div>
+                <!-- Cute Cheerful Sun Illustration -->
+                <div class="w-13 h-13 p-2 rounded-full bg-purewhite flex-shrink-0 flex items-center justify-center shadow-soft">
+                    <svg width="34" height="34" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="20" cy="20" r="10.5" fill="#FFF1C9" stroke="#34364A" stroke-width="2.3"/>
+                        <circle cx="16.5" cy="18.5" r="1.4" fill="#34364A"/>
+                        <circle cx="23.5" cy="18.5" r="1.4" fill="#34364A"/>
+                        <path d="M16.5 22.8C17.6 24.4 22.4 24.4 23.5 22.8" stroke="#34364A" stroke-width="2.1" stroke-linecap="round"/>
+                        <path d="M20 4V6.5M20 33.5V36M4 20H6.5M33.5 20H36M8.7 8.7L10.4 10.4M29.6 29.6L31.3 31.3M31.3 8.7L29.6 10.4M10.4 29.6L8.7 31.3" stroke="#E07A4B" stroke-width="2.3" stroke-linecap="round"/>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- Two Compact Pastel Counter Pills -->
+            <div class="grid grid-cols-2 gap-2.5 mt-3.5">
+                <div class="rounded-2xl bg-softyellow border-2 border-purewhite px-3.5 py-2.5 flex items-center gap-2.5 shadow-soft">
+                    <div class="w-8 h-8 rounded-xl bg-purewhite flex items-center justify-center flex-shrink-0 text-accentYellow">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <div id="beingFixedCount" class="text-base font-heading font-bold text-navy leading-none">0</div>
+                        <div class="text-[11px] font-bold text-muted mt-0.5">Being Fixed</div>
+                    </div>
+                </div>
+
+                <div class="rounded-2xl bg-babyblue border-2 border-purewhite px-3.5 py-2.5 flex items-center gap-2.5 shadow-soft">
+                    <div class="w-8 h-8 rounded-xl bg-purewhite flex items-center justify-center flex-shrink-0 text-accentBlue">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                            <polyline points="22 4 12 14.01 9 11.01"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <div id="campusWinsCount" class="text-base font-heading font-bold text-navy leading-none">0</div>
+                        <div class="text-[11px] font-bold text-muted mt-0.5">Campus Wins</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. CLEAN FILTER BAR -->
+        <section class="mb-4">
+            <div class="flex items-center justify-between mb-2">
+                <h3 class="text-sm font-bold text-navy">Campus Maintenance Feed</h3>
+                <span id="feedCountLabel" class="text-[11px] font-bold text-muted">5 reports</span>
+            </div>
+
+            <!-- Status Filter Pills -->
+            <div id="statusFilterBar" class="flex gap-2 overflow-x-auto no-scrollbar pb-2">
+                <button type="button" data-status="ALL" class="status-filter-btn pill-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-lavender text-navy border-2 border-navy shadow-soft whitespace-nowrap">
+                    All Reports
+                </button>
+                <button type="button" data-status="BEING_FIXED" class="status-filter-btn pill-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-purewhite text-muted border border-lavender whitespace-nowrap">
+                    Being Fixed
+                </button>
+                <button type="button" data-status="ALL_FIXED" class="status-filter-btn pill-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-purewhite text-muted border border-lavender whitespace-nowrap">
+                    All Fixed!
+                </button>
+            </div>
+
+            <!-- Horizontal Scrollable Category Filter Pills -->
+            <div id="categoryFilterBar" class="flex gap-2 overflow-x-auto no-scrollbar pt-1 pb-1">
+                <!-- Rendered cleanly by JS -->
+            </div>
+        </section>
+
+        <!-- 4. LIVE CAMPUS MAINTENANCE FEED -->
+        <main id="issuesFeed" class="space-y-3.5">
+            <!-- Rendered cleanly by JS -->
+        </main>
+
+        <!-- 5. PRIMARY 'SPOT AN ISSUE' FLOATING ACTION BUTTON -->
+        <div class="fixed bottom-5 left-0 right-0 flex justify-center pointer-events-none z-30 px-4">
+            <button id="openReportModalBtn" type="button" class="pointer-events-auto pill-btn flex items-center gap-2.5 px-6 py-3.5 rounded-full bg-peach border-2 border-purewhite text-navy font-heading font-bold text-base shadow-float hover:bg-softyellow">
+                <span class="w-7 h-7 rounded-full bg-purewhite flex items-center justify-center text-accentPeach">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round">
+                        <line x1="12" y1="5" x2="12" y2="19"></line>
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                    </svg>
+                </span>
+                <span>Spot an Issue</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL A: SLIDE-UP REPORT AN ISSUE SHEET                               -->
+    <!-- ===================================================================== -->
+    <div id="reportModalOverlay" class="fixed inset-0 bg-navy/35 z-40 hidden items-end sm:items-center justify-center p-0 sm:p-4">
+        <div class="animate-slide-up w-full max-w-[480px] bg-cream rounded-t-[30px] sm:rounded-[30px] border-2 border-purewhite shadow-2xl max-h-[92vh] overflow-y-auto p-5">
+            <div class="flex items-center justify-between mb-4">
+                <div>
+                    <h2 class="text-lg font-bold text-navy">Spot &amp; Report an Issue</h2>
+                    <p class="text-xs font-semibold text-muted">Earn +50 Care Points (+25 with a photo!)</p>
+                </div>
+                <button id="closeReportModalBtn" type="button" aria-label="Close report sheet" class="pill-btn w-9 h-9 rounded-full bg-lavender border border-purewhite flex items-center justify-center text-navy font-bold">
+                    ✕
+                </button>
+            </div>
+
+            <form id="reportForm" class="space-y-4">
+                <!-- Step 1: 6 Tactile Pastel Category Tiles -->
+                <div>
+                    <label class="block text-xs font-extrabold uppercase tracking-wide text-muted mb-2">1. Choose Category</label>
+                    <div id="reportCategoryGrid" class="grid grid-cols-3 gap-2">
+                        <!-- Rendered by JS -->
+                    </div>
+                </div>
+
+                <!-- Step 2: Location & Details -->
+                <div class="pastel-card bg-lavender p-3.5 space-y-2.5">
+                    <label class="block text-xs font-extrabold uppercase tracking-wide text-navy">2. Location &amp; Details</label>
+                    <input type="text" id="issueTitleInput" required placeholder="Short title (e.g., Ceiling fan wobbling)"
+                        class="w-full px-3.5 py-2.5 rounded-2xl bg-purewhite text-sm font-semibold text-navy placeholder-muted focus:outline-none focus:ring-2 focus:ring-accentLavender">
+
+                    <div class="grid grid-cols-2 gap-2">
+                        <input type="text" id="buildingBlockInput" required placeholder="Building / Block"
+                            class="w-full px-3.5 py-2.5 rounded-2xl bg-purewhite text-sm font-semibold text-navy placeholder-muted focus:outline-none focus:ring-2 focus:ring-accentLavender">
+                        <input type="text" id="roomFloorInput" required placeholder="Room / Floor"
+                            class="w-full px-3.5 py-2.5 rounded-2xl bg-purewhite text-sm font-semibold text-navy placeholder-muted focus:outline-none focus:ring-2 focus:ring-accentLavender">
+                    </div>
+
+                    <textarea id="issueDescInput" rows="2" required placeholder="Briefly describe what needs fixing..."
+                        class="w-full px-3.5 py-2.5 rounded-2xl bg-purewhite text-sm font-semibold text-navy placeholder-muted focus:outline-none focus:ring-2 focus:ring-accentLavender resize-none"></textarea>
+                </div>
+
+                <!-- Step 3: Optional Photo Upload with Instant Preview -->
+                <div class="pastel-card bg-peach p-3.5">
+                    <div class="flex items-center justify-between mb-2">
+                        <label class="text-xs font-extrabold uppercase tracking-wide text-navy">3. Add Snapshot</label>
+                        <span id="photoBonusBadge" class="px-2.5 py-0.5 rounded-full bg-purewhite text-[11px] font-bold text-accentPeach">
+                            +25 Bonus Points
+                        </span>
+                    </div>
+
+                    <input type="file" id="photoFileInput" accept="image/*" class="hidden">
+
+                    <div id="photoUploadBox" class="cursor-pointer rounded-2xl bg-purewhite p-3.5 text-center border-2 border-dashed border-accentPeach/40 hover:border-accentPeach transition">
+                        <div id="photoEmptyPrompt" class="flex flex-col items-center justify-center py-1">
+                            <div class="w-9 h-9 rounded-full bg-peach flex items-center justify-center text-accentPeach mb-1">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+                                    <circle cx="12" cy="13" r="4"/>
+                                </svg>
+                            </div>
+                            <span class="text-xs font-bold text-navy">Tap to upload a photo</span>
+                            <span class="text-[11px] text-muted">Instant preview &amp; +25 bonus pts</span>
+                        </div>
+                        <div id="photoPreviewWrapper" class="hidden relative">
+                            <img id="photoPreviewImg" src="" alt="Uploaded issue preview" class="w-full h-36 object-cover rounded-xl">
+                            <button type="button" id="removePhotoBtn" class="mt-2 px-3 py-1 rounded-full bg-peach text-xs font-bold text-navy">
+                                Remove Photo
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 4: Urgency Pill Selector -->
+                <div>
+                    <label class="block text-xs font-extrabold uppercase tracking-wide text-muted mb-2">4. Urgency Level</label>
+                    <div id="urgencyPillGroup" class="grid grid-cols-3 gap-2">
+                        <button type="button" data-urgency="Whenever Free" class="urgency-pill pill-btn py-2 px-2 rounded-2xl bg-purewhite border border-lavender text-xs font-bold text-muted">
+                            Whenever Free
+                        </button>
+                        <button type="button" data-urgency="Needs Attention" class="urgency-pill pill-btn py-2 px-2 rounded-2xl bg-softyellow border-2 border-navy text-xs font-bold text-navy">
+                            Needs Attention
+                        </button>
+                        <button type="button" data-urgency="Urgent Fix" class="urgency-pill pill-btn py-2 px-2 rounded-2xl bg-purewhite border border-lavender text-xs font-bold text-muted">
+                            Urgent Fix
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Submit Button -->
+                <button type="submit" id="submitReportBtn" class="pill-btn w-full py-3.5 rounded-2xl bg-mint border-2 border-purewhite text-navy font-heading font-bold text-base shadow-soft hover:bg-babyblue">
+                    Send Report &amp; Earn +50 Points
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL B: ISSUE PROGRESS & REPAIR JOURNEY MODAL                        -->
+    <!-- ===================================================================== -->
+    <div id="detailModalOverlay" class="fixed inset-0 bg-navy/35 z-40 hidden items-end sm:items-center justify-center p-0 sm:p-4">
+        <div id="detailModalContent" class="animate-slide-up w-full max-w-[480px] bg-cream rounded-t-[30px] sm:rounded-[30px] border-2 border-purewhite shadow-2xl max-h-[90vh] overflow-y-auto p-5">
+            <!-- Populated dynamically when user clicks any feed card -->
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL C: CARE POINTS & RANK STICKER BOOK MODAL                        -->
+    <!-- ===================================================================== -->
+    <div id="pointsModalOverlay" class="fixed inset-0 bg-navy/35 z-40 hidden items-end sm:items-center justify-center p-0 sm:p-4">
+        <div class="animate-slide-up w-full max-w-[480px] bg-cream rounded-t-[30px] sm:rounded-[30px] border-2 border-purewhite shadow-2xl max-h-[90vh] overflow-y-auto p-5">
+            <div class="flex items-center justify-between mb-4">
+                <div>
+                    <h2 class="text-lg font-bold text-navy">Your Care Points &amp; Stickers</h2>
+                    <p class="text-xs font-semibold text-muted">Keep helping campus to unlock new ranks!</p>
+                </div>
+                <button id="closePointsModalBtn" type="button" class="pill-btn w-9 h-9 rounded-full bg-lavender border border-purewhite flex items-center justify-center text-navy font-bold">
+                    ✕
+                </button>
+            </div>
+
+            <!-- Points & Progress Card -->
+            <div class="pastel-card bg-softyellow p-4 mb-4">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <span id="modalRankBadge" class="inline-block px-3 py-1 rounded-full bg-purewhite text-xs font-bold text-accentPeach mb-1">
+                            Campus Helper
+                        </span>
+                        <div id="modalPointsTotal" class="text-2xl font-heading font-bold text-navy">120 Care Points</div>
+                    </div>
+                    <div class="w-14 h-14 rounded-2xl bg-purewhite flex items-center justify-center shadow-soft">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="#FFF1C9" stroke="#C99310" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="8" r="7"/>
+                            <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/>
+                        </svg>
+                    </div>
+                </div>
+                <div class="mt-3">
+                    <div class="flex justify-between text-[11px] font-bold text-muted mb-1">
+                        <span id="nextRankLabel">Next Rank: Fix-It Scout (200 pts)</span>
+                        <span id="progressPercentLabel">60%</span>
+                    </div>
+                    <div class="w-full h-3 rounded-full bg-purewhite overflow-hidden p-0.5">
+                        <div id="rankProgressBar" class="h-full rounded-full bg-accentMint transition-all duration-300" style="width: 60%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Collectible Pastel Stickers -->
+            <h3 class="text-xs font-extrabold uppercase tracking-wide text-muted mb-2.5">Campus Sticker Collection</h3>
+            <div id="stickerGrid" class="grid grid-cols-2 gap-2.5 mb-4">
+                <!-- Rendered by JS -->
+            </div>
+
+            <div class="rounded-2xl bg-babyblue p-3.5 text-xs font-semibold text-navy space-y-1">
+                <div class="font-bold">How to earn Care Points:</div>
+                <div>• Spot &amp; report an issue: <span class="font-bold">+50 pts</span></div>
+                <div>• Attach a helpful snapshot: <span class="font-bold">+25 pts</span></div>
+                <div>• Support a classmate ("Me too"): <span class="font-bold">+5 pts</span></div>
+                <div>• Thank crew on fixed issues: <span class="font-bold">+10 pts</span></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL D: JOYFUL PIP THE OWL CELEBRATION POPUP                         -->
+    <!-- ===================================================================== -->
+    <div id="celebrationOverlay" class="fixed inset-0 bg-navy/40 z-50 hidden items-center justify-center p-4">
+        <div class="animate-slide-up relative overflow-hidden w-full max-w-[360px] bg-cream rounded-[30px] border-2 border-purewhite shadow-2xl p-6 text-center">
+            <div id="confettiContainer" class="absolute inset-0 pointer-events-none"></div>
+
+            <!-- Cute Pip the Campus Owl SVG Illustration -->
+            <div class="w-20 h-20 rounded-full bg-lavender border-2 border-purewhite mx-auto mb-3 flex items-center justify-center shadow-soft">
+                <svg width="52" height="52" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <ellipse cx="32" cy="36" rx="18" ry="20" fill="#E9DDF8" stroke="#34364A" stroke-width="2.5"/>
+                    <path d="M18 22L14 14L24 19" fill="#E9DDF8" stroke="#34364A" stroke-width="2.5" stroke-linejoin="round"/>
+                    <path d="M46 22L50 14L40 19" fill="#E9DDF8" stroke="#34364A" stroke-width="2.5" stroke-linejoin="round"/>
+                    <circle cx="25" cy="31" r="6.5" fill="#FFFFFF" stroke="#34364A" stroke-width="2.3"/>
+                    <circle cx="39" cy="31" r="6.5" fill="#FFFFFF" stroke="#34364A" stroke-width="2.3"/>
+                    <circle cx="25" cy="31" r="2.5" fill="#34364A"/>
+                    <circle cx="39" cy="31" r="2.5" fill="#34364A"/>
+                    <path d="M29 37L32 41L35 37H29Z" fill="#E07A4B" stroke="#34364A" stroke-width="2" stroke-linejoin="round"/>
+                    <path d="M24 47C26.5 49.5 37.5 49.5 40 47" stroke="#34364A" stroke-width="2.2" stroke-linecap="round"/>
+                </svg>
+            </div>
+
+            <span class="inline-block px-3 py-1 rounded-full bg-mint text-xs font-extrabold text-accentMint mb-2">
+                Woohoo! Report Sent!
+            </span>
+            <h3 class="text-xl font-heading font-bold text-navy">Pip the Owl is Proud of You!</h3>
+            <p id="celebrationSubtext" class="text-xs font-semibold text-muted mt-1 leading-relaxed">
+                Your report is live on the campus feed so the maintenance crew can jump right on it.
+            </p>
+
+            <div class="my-4 rounded-2xl bg-softyellow border-2 border-purewhite p-3.5">
+                <div id="celebrationPointsEarned" class="text-2xl font-heading font-extrabold text-accentPeach">+50 Care Points!</div>
+                <div id="celebrationBreakdown" class="text-[11px] font-bold text-muted mt-0.5">Base report reward</div>
+            </div>
+
+            <button id="closeCelebrationBtn" type="button" class="pill-btn w-full py-3 rounded-2xl bg-lavender border-2 border-purewhite text-navy font-heading font-bold text-sm shadow-soft hover:bg-babyblue">
+                Awesome, Back to Campus Feed!
+            </button>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- JAVASCRIPT APPLICATION LOGIC                                          -->
+    <!-- ===================================================================== -->
+    <script>
+        // 1. Category Definitions with Cute Custom Inline SVGs
+        const CATEGORIES = [
+            {
+                id: 'Fans & Lights',
+                shortLabel: 'Fans & Lights',
+                tint: 'bg-softyellow',
+                icon: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C99310" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.1v.2h6v-.2c0-.8.4-1.6 1-2.1A7 7 0 0 0 12 2z"/></svg>`
+            },
+            {
+                id: 'Taps & Water',
+                shortLabel: 'Taps & Water',
+                tint: 'bg-babyblue',
+                icon: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4A8FD9" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>`
+            },
+            {
+                id: 'Desks & Doors',
+                shortLabel: 'Desks & Doors',
+                tint: 'bg-peach',
+                icon: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#E07A4B" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M19 9V6a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v3"/><path d="M3 16a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5a2 2 0 0 0-4 0v2H7v-2a2 2 0 0 0-4 0Z"/><path d="M5 18v2"/><path d="M19 18v2"/></svg>`
+            },
+            {
+                id: 'Washrooms',
+                shortLabel: 'Washrooms',
+                tint: 'bg-mint',
+                icon: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3E9E63" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.8L20 10.7l-5.8 1.9L12 18.4l-1.9-5.8L4 10.7l5.8-1.9L12 3z"/></svg>`
+            },
+            {
+                id: 'Wi-Fi & Tech',
+                shortLabel: 'Wi-Fi & Tech',
+                tint: 'bg-lavender',
+                icon: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8B6EC9" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>`
+            },
+            {
+                id: 'Other Fix',
+                shortLabel: 'Other Fix',
+                tint: 'bg-softyellow',
+                icon: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#34364A" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>`
+            }
+        ];
+
+        const CARD_PASTELS = ['bg-lavender', 'bg-babyblue', 'bg-peach', 'bg-mint', 'bg-softyellow'];
+
+        // 2. Pre-populated 5 Realistic College Maintenance Issues
+        let issues = [
+            {
+                id: 'issue-1',
+                title: 'Wobbling Ceiling Fan in Room 204',
+                category: 'Fans & Lights',
+                block: 'Science Block',
+                room: 'Room 204',
+                description: 'The ceiling fan above the second bench row shakes at high speed and makes a clicking noise.',
+                urgency: 'Urgent Fix',
+                status: 'Fixing Now',
+                crewName: 'Ramesh (Electrical Crew)',
+                crewNote: 'Inspecting the fan capacitor and tightening the downrod mount right now.',
+                reporter: 'Rohan K.',
+                timeAgo: '20 mins ago',
+                upvotes: 14,
+                upvotedByMe: false,
+                thankedByMe: false,
+                photoUrl: ''
+            },
+            {
+                id: 'issue-2',
+                title: 'Leaking Drinking Water Tap',
+                category: 'Taps & Water',
+                block: 'Library',
+                room: '1st Floor',
+                description: 'The cold-water push tap near the reading hall keeps dripping continuously even after release.',
+                urgency: 'Needs Attention',
+                status: 'Assigned',
+                crewName: 'Suresh (Plumbing Team)',
+                crewNote: 'Replacement washer is ready; scheduled for 11:30 AM fix.',
+                reporter: 'Meera N.',
+                timeAgo: '55 mins ago',
+                upvotes: 9,
+                upvotedByMe: true,
+                thankedByMe: false,
+                photoUrl: ''
+            },
+            {
+                id: 'issue-3',
+                title: 'Broken Desk Hinge in Lecture Hall B',
+                category: 'Desks & Doors',
+                block: 'Main Academic Wing',
+                room: 'Lecture Hall B',
+                description: 'Foldable writing tablet on the aisle seat in row 3 had a loose hinge screw.',
+                urgency: 'Whenever Free',
+                status: 'All Fixed!',
+                crewName: 'Mahesh (Carpentry)',
+                crewNote: 'Replaced both hinge screws and reinforced the wooden tablet. Good as new!',
+                reporter: 'Ananya S.',
+                timeAgo: 'Yesterday',
+                upvotes: 18,
+                upvotedByMe: false,
+                thankedByMe: false,
+                photoUrl: ''
+            },
+            {
+                id: 'issue-4',
+                title: 'Flickering Corridor Tube Light',
+                category: 'Fans & Lights',
+                block: 'Arts & Humanities',
+                room: '2nd Floor East',
+                description: 'LED tube light outside the seminar room flickers nonstop during afternoon classes.',
+                urgency: 'Needs Attention',
+                status: 'Reported',
+                crewName: 'Awaiting Assignment',
+                crewNote: '',
+                reporter: 'Priya V.',
+                timeAgo: '2 hours ago',
+                upvotes: 7,
+                upvotedByMe: false,
+                thankedByMe: false,
+                photoUrl: ''
+            },
+            {
+                id: 'issue-5',
+                title: 'Slow Wi-Fi Router in Study Lounge',
+                category: 'Wi-Fi & Tech',
+                block: 'Student Commons',
+                room: 'Study Lounge',
+                description: 'Access point drops connection every few minutes when more than 10 students connect.',
+                urgency: 'Needs Attention',
+                status: 'All Fixed!',
+                crewName: 'IT Support Desk',
+                crewNote: 'Reset router channel interference and upgraded firmware. Full speed restored!',
+                reporter: 'Kabir M.',
+                timeAgo: 'Yesterday',
+                upvotes: 23,
+                upvotedByMe: false,
+                thankedByMe: false,
+                photoUrl: ''
+            }
+        ];
+
+        // 3. App State
+        let carePoints = 120;
+        let selectedStatusFilter = 'ALL';
+        let selectedCategoryFilter = 'ALL';
+        let formSelectedCategory = 'Fans & Lights';
+        let formSelectedUrgency = 'Needs Attention';
+        let formUploadedPhoto = '';
+        let reportsSubmittedCount = 1;
+        let thanksSentCount = 0;
+
+        // 4. Rank & Points Calculation
+        function getRankInfo(pts) {
+            if (pts >= 350) {
+                return {
+                    title: 'Campus Hero',
+                    nextLabel: 'Max Rank Reached!',
+                    percent: 100
+                };
+            } else if (pts >= 200) {
+                const pct = Math.min(100, Math.round(((pts - 200) / 150) * 100));
+                return {
+                    title: 'Fix-It Scout',
+                    nextLabel: 'Next: Campus Hero (350 pts)',
+                    percent: pct
+                };
+            } else {
+                const pct = Math.min(100, Math.round((pts / 200) * 100));
+                return {
+                    title: 'Campus Helper',
+                    nextLabel: 'Next: Fix-It Scout (200 pts)',
+                    percent: pct
+                };
+            }
+        }
+
+        function updatePointsUI() {
+            const rank = getRankInfo(carePoints);
+            document.getElementById('headerPointsText').textContent = `${carePoints} pts`;
+            document.getElementById('headerRankText').textContent = rank.title;
+            document.getElementById('modalRankBadge').textContent = rank.title;
+            document.getElementById('modalPointsTotal').textContent = `${carePoints} Care Points`;
+            document.getElementById('nextRankLabel').textContent = rank.nextLabel;
+            document.getElementById('progressPercentLabel').textContent = `${rank.percent}%`;
+            document.getElementById('rankProgressBar').style.width = `${rank.percent}%`;
+        }
+
+        function spawnFloatingPoints(text, x, y) {
+            const el = document.createElement('div');
+            el.className = 'floating-pts px-3 py-1 rounded-full bg-navy text-purewhite font-heading font-bold text-xs shadow-soft';
+            el.textContent = text;
+            el.style.left = `${x}px`;
+            el.style.top = `${y}px`;
+            document.body.appendChild(el);
+            setTimeout(() => el.remove(), 960);
+        }
+
+        // 5. Status Pill Styling Helper
+        function renderStatusPill(status) {
+            if (status === 'Reported') {
+                return `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-softyellow border border-purewhite text-[11px] font-bold text-accentYellow">
+                    <span class="w-1.5 h-1.5 rounded-full bg-accentYellow"></span>Reported
+                </span>`;
+            }
+            if (status === 'Assigned') {
+                return `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-babyblue border border-purewhite text-[11px] font-bold text-accentBlue">
+                    <span class="w-1.5 h-1.5 rounded-full bg-accentBlue"></span>Assigned
+                </span>`;
+            }
+            if (status === 'Fixing Now') {
+                return `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-peach border border-purewhite text-[11px] font-bold text-accentPeach">
+                    <span class="w-1.5 h-1.5 rounded-full bg-accentPeach"></span>Fixing Now
+                </span>`;
+            }
+            return `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-mint border border-purewhite text-[11px] font-bold text-accentMint">
+                <span class="w-1.5 h-1.5 rounded-full bg-accentMint"></span>All Fixed!
+            </span>`;
+        }
+
+        // 6. Render Category Filter Strip
+        function renderCategoryFilterBar() {
+            const bar = document.getElementById('categoryFilterBar');
+            const filterCategories = CATEGORIES.slice(0, 5); // All + 5 core filter categories
+
+            const allBtn = `
+                <button type="button" onclick="setCategoryFilter('ALL')"
+                    class="pill-btn px-3 py-1.5 rounded-full text-xs font-bold whitespace-nowrap border ${selectedCategoryFilter === 'ALL' ? 'bg-babyblue text-navy border-navy' : 'bg-purewhite text-muted border-lavender'}">
+                    All
+                </button>
+            `;
+
+            const catBtns = filterCategories.map(cat => {
+                const isSelected = selectedCategoryFilter === cat.id;
+                return `
+                    <button type="button" onclick="setCategoryFilter('${cat.id}')"
+                        class="pill-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold whitespace-nowrap border ${isSelected ? `${cat.tint} text-navy border-navy` : 'bg-purewhite text-muted border-lavender'}">
+                        <span class="flex-shrink-0">${cat.icon}</span>
+                        <span>${cat.shortLabel}</span>
+                    </button>
+                `;
+            }).join('');
+
+            bar.innerHTML = allBtn + catBtns;
+        }
+
+        window.setCategoryFilter = function(catId) {
+            selectedCategoryFilter = catId;
+            renderCategoryFilterBar();
+            renderFeed();
+        };
+
+        // 7. Render Live Campus Maintenance Feed
+        function renderFeed() {
+            const feedEl = document.getElementById('issuesFeed');
+            const fixedTotal = issues.filter(i => i.status === 'All Fixed!').length;
+            const activeTotal = issues.length - fixedTotal;
+
+            document.getElementById('beingFixedCount').textContent = activeTotal;
+            document.getElementById('campusWinsCount').textContent = fixedTotal;
+
+            let filtered = issues;
+            if (selectedStatusFilter === 'BEING_FIXED') {
+                filtered = filtered.filter(i => i.status !== 'All Fixed!');
+            } else if (selectedStatusFilter === 'ALL_FIXED') {
+                filtered = filtered.filter(i => i.status === 'All Fixed!');
+            }
+
+            if (selectedCategoryFilter !== 'ALL') {
+                filtered = filtered.filter(i => i.category === selectedCategoryFilter);
+            }
+
+            document.getElementById('feedCountLabel').textContent = `${filtered.length} report${filtered.length === 1 ? '' : 's'}`;
+
+            if (filtered.length === 0) {
+                feedEl.innerHTML = `
+                    <div class="pastel-card bg-mint p-7 text-center shadow-soft">
+                        <div class="w-16 h-16 rounded-full bg-purewhite mx-auto mb-3 flex items-center justify-center shadow-soft">
+                            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#3E9E63" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 3l1.9 5.8L20 10.7l-5.8 1.9L12 18.4l-1.9-5.8L4 10.7l5.8-1.9L12 3z"/>
+                            </svg>
+                        </div>
+                        <h4 class="text-base font-bold text-navy">Sparkling clean here!</h4>
+                        <p class="text-xs font-semibold text-muted mt-1 leading-relaxed">
+                            No maintenance issues match this filter right now. Tap "Spot an Issue" below if you notice anything!
+                        </p>
+                    </div>
+                `;
+                return;
+            }
+
+            feedEl.innerHTML = filtered.map((issue, idx) => {
+                const cat = CATEGORIES.find(c => c.id === issue.category) || CATEGORIES[5];
+                const bgClass = CARD_PASTELS[idx % CARD_PASTELS.length];
+                const upvoteStyle = issue.upvotedByMe
+                    ? 'bg-navy text-purewhite border-navy'
+                    : 'bg-purewhite text-navy border-purewhite hover:bg-softyellow';
+
+                return `
+                    <article onclick="openDetailModal('${issue.id}')" class="pastel-card pastel-card-interactive cursor-pointer ${bgClass} p-4 shadow-soft">
+                        <div class="flex items-start justify-between gap-2.5">
+                            <div class="flex items-start gap-2.5 min-w-0">
+                                <div class="w-10 h-10 rounded-2xl bg-purewhite flex items-center justify-center flex-shrink-0 shadow-soft">
+                                    ${cat.icon}
+                                </div>
+                                <div class="min-w-0">
+                                    <h4 class="font-heading font-bold text-sm text-navy leading-snug">${escapeHtml(issue.title)}</h4>
+                                    <div class="inline-flex items-center gap-1 mt-1 px-2 py-0.5 rounded-full bg-purewhite/85 text-[11px] font-bold text-muted">
+                                        <span>${escapeHtml(issue.block)} • ${escapeHtml(issue.room)}</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="flex-shrink-0">
+                                ${renderStatusPill(issue.status)}
+                            </div>
+                        </div>
+
+                        ${issue.photoUrl ? `
+                            <div class="mt-3">
+                                <img src="${issue.photoUrl}" alt="Issue photo" class="w-full h-36 object-cover rounded-2xl border-2 border-purewhite">
+                            </div>
+                        ` : ''}
+
+                        <p class="text-xs font-semibold text-navy/85 mt-2.5 leading-relaxed line-clamp-2">
+                            ${escapeHtml(issue.description)}
+                        </p>
+
+                        <div class="mt-3 pt-2.5 border-t border-purewhite/75 flex items-center justify-between gap-2">
+                            <span class="text-[11px] font-semibold text-muted">
+                                By <strong class="text-navy">${escapeHtml(issue.reporter)}</strong> • ${issue.timeAgo}
+                            </span>
+
+                            <button type="button" onclick="handleUpvote(event, '${issue.id}')" class="pill-btn inline-flex items-center gap-1.5 px-3 py-1 rounded-full border text-xs font-bold shadow-soft ${upvoteStyle}">
+                                <svg width="13" height="13" viewBox="0 0 24 24" fill="${issue.upvotedByMe ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/>
+                                </svg>
+                                <span>Me too (${issue.upvotes})</span>
+                            </button>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        // 8. Upvote (+5 Care Points with floating '+5 pts' animation)
+        window.handleUpvote = function(event, issueId) {
+            event.stopPropagation();
+            const item = issues.find(i => i.id === issueId);
+            if (!item) return;
+
+            if (item.upvotedByMe) {
+                item.upvotes = Math.max(1, item.upvotes - 1);
+                item.upvotedByMe = false;
+            } else {
+                item.upvotes += 1;
+                item.upvotedByMe = true;
+                carePoints += 5;
+                updatePointsUI();
+                const rect = event.currentTarget.getBoundingClientRect();
+                spawnFloatingPoints('+5 pts!', rect.left + rect.width / 2, rect.top);
+            }
+            renderFeed();
+        };
+
+        // 9. Issue Progress & Repair Journey Modal
+        window.openDetailModal = function(issueId) {
+            const issue = issues.find(i => i.id === issueId);
+            if (!issue) return;
+
+            const steps = ['Reported', 'Assigned', 'Fixing Now', 'All Fixed!'];
+            const currentStepIdx = steps.indexOf(issue.status);
+
+            const stepsHtml = steps.map((step, idx) => {
+                const isDone = idx <= currentStepIdx;
+                return `
+                    <div class="flex items-center gap-3">
+                        <div class="w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold border-2 ${isDone ? 'bg-mint border-accentMint text-navy' : 'bg-purewhite border-lavender text-muted'}">
+                            ${isDone ? '✓' : idx + 1}
+                        </div>
+                        <div class="flex-1">
+                            <div class="text-xs font-bold ${isDone ? 'text-navy' : 'text-muted'}">${step}</div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            const isResolved = issue.status === 'All Fixed!';
+            const thanksSection = isResolved
+                ? (issue.thankedByMe
+                    ? `<div class="rounded-2xl bg-mint border-2 border-purewhite p-3 text-center text-xs font-bold text-accentMint">
+                        Thanks sticker sent to ${escapeHtml(issue.crewName)}! (+10 pts earned)
+                       </div>`
+                    : `<button type="button" onclick="sendCrewThanks(event, '${issue.id}')" class="pill-btn w-full py-3 rounded-2xl bg-softyellow border-2 border-purewhite text-navy font-heading font-bold text-sm shadow-soft hover:bg-peach">
+                        Send Thanks to Crew (+10 pts)
+                       </button>`)
+                : `<div class="rounded-2xl bg-babyblue p-3 text-xs font-semibold text-navy">
+                    Assigned Crew: <strong>${escapeHtml(issue.crewName)}</strong>
+                   </div>`;
+
+            document.getElementById('detailModalContent').innerHTML = `
+                <div class="flex items-center justify-between mb-3">
+                    ${renderStatusPill(issue.status)}
+                    <button type="button" onclick="closeDetailModal()" class="pill-btn w-9 h-9 rounded-full bg-lavender border border-purewhite flex items-center justify-center text-navy font-bold">
+                        ✕
+                    </button>
+                </div>
+
+                <h3 class="text-lg font-bold text-navy leading-snug">${escapeHtml(issue.title)}</h3>
+                <p class="text-xs font-bold text-muted mt-0.5">${escapeHtml(issue.block)} • ${escapeHtml(issue.room)} • ${issue.urgency}</p>
+
+                ${issue.photoUrl ? `
+                    <img src="${issue.photoUrl}" alt="Issue photo" class="w-full h-40 object-cover rounded-2xl border-2 border-purewhite mt-3">
+                ` : ''}
+
+                <p class="text-xs font-semibold text-navy/90 mt-3 leading-relaxed">${escapeHtml(issue.description)}</p>
+
+                <div class="pastel-card bg-lavender p-4 my-4 space-y-2.5">
+                    <div class="text-xs font-extrabold uppercase tracking-wide text-navy">Repair Journey</div>
+                    ${stepsHtml}
+                    ${issue.crewNote ? `
+                        <div class="mt-2 rounded-xl bg-purewhite p-2.5 text-xs font-semibold text-navy">
+                            <span class="font-bold text-accentLavender">Crew Update:</span> ${escapeHtml(issue.crewNote)}
+                        </div>
+                    ` : ''}
+                </div>
+
+                ${thanksSection}
+            `;
+
+            const overlay = document.getElementById('detailModalOverlay');
+            overlay.classList.remove('hidden');
+            overlay.classList.add('flex');
+        };
+
+        window.closeDetailModal = function() {
+            const overlay = document.getElementById('detailModalOverlay');
+            overlay.classList.add('hidden');
+            overlay.classList.remove('flex');
+        };
+
+        window.sendCrewThanks = function(event, issueId) {
+            const issue = issues.find(i => i.id === issueId);
+            if (!issue || issue.thankedByMe) return;
+
+            issue.thankedByMe = true;
+            thanksSentCount += 1;
+            carePoints += 10;
+            updatePointsUI();
+
+            const rect = event.currentTarget.getBoundingClientRect();
+            spawnFloatingPoints('+10 pts!', rect.left + rect.width / 2, rect.top);
+            openDetailModal(issueId);
+        };
+
+        // 10. Status Filter Event Listeners
+        document.querySelectorAll('.status-filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                selectedStatusFilter = btn.dataset.status;
+                document.querySelectorAll('.status-filter-btn').forEach(b => {
+                    b.className = 'status-filter-btn pill-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-purewhite text-muted border border-lavender whitespace-nowrap';
+                });
+                btn.className = 'status-filter-btn pill-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-lavender text-navy border-2 border-navy shadow-soft whitespace-nowrap';
+                renderFeed();
+            });
+        });
+
+        // 11. Report Sheet Modal Logic
+        function renderReportCategoryTiles() {
+            const grid = document.getElementById('reportCategoryGrid');
+            grid.innerHTML = CATEGORIES.map(cat => {
+                const isSelected = cat.id === formSelectedCategory;
+                return `
+                    <button type="button" onclick="selectFormCategory('${cat.id}')"
+                        class="pill-btn p-2.5 rounded-2xl flex flex-col items-center justify-center gap-1 border-2 ${isSelected ? `${cat.tint} border-navy shadow-soft` : 'bg-purewhite border-lavender'}">
+                        <div class="w-8 h-8 rounded-full ${cat.tint} flex items-center justify-center">
+                            ${cat.icon}
+                        </div>
+                        <span class="text-[11px] font-bold text-navy text-center leading-tight">${cat.shortLabel}</span>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        window.selectFormCategory = function(catId) {
+            formSelectedCategory = catId;
+            renderReportCategoryTiles();
+        };
+
+        document.querySelectorAll('.urgency-pill').forEach(btn => {
+            btn.addEventListener('click', () => {
+                formSelectedUrgency = btn.dataset.urgency;
+                document.querySelectorAll('.urgency-pill').forEach(b => {
+                    b.className = 'urgency-pill pill-btn py-2 px-2 rounded-2xl bg-purewhite border border-lavender text-xs font-bold text-muted';
+                });
+                const tint = formSelectedUrgency === 'Urgent Fix'
+                    ? 'bg-peach'
+                    : (formSelectedUrgency === 'Needs Attention' ? 'bg-softyellow' : 'bg-mint');
+                btn.className = `urgency-pill pill-btn py-2 px-2 rounded-2xl ${tint} border-2 border-navy text-xs font-bold text-navy`;
+            });
+        });
+
+        function updateSubmitButtonLabel() {
+            const totalEarn = formUploadedPhoto ? 75 : 50;
+            document.getElementById('submitReportBtn').textContent = `Send Report & Earn +${totalEarn} Points`;
+        }
+
+        // Photo Upload & Instant Visual Preview
+        const photoFileInput = document.getElementById('photoFileInput');
+        document.getElementById('photoUploadBox').addEventListener('click', () => {
+            photoFileInput.click();
+        });
+
+        photoFileInput.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+                formUploadedPhoto = ev.target.result;
+                document.getElementById('photoPreviewImg').src = formUploadedPhoto;
+                document.getElementById('photoEmptyPrompt').classList.add('hidden');
+                document.getElementById('photoPreviewWrapper').classList.remove('hidden');
+                document.getElementById('photoBonusBadge').textContent = '+25 Bonus Unlocked!';
+                updateSubmitButtonLabel();
+            };
+            reader.readAsDataURL(file);
+        });
+
+        document.getElementById('removePhotoBtn').addEventListener('click', (e) => {
+            e.stopPropagation();
+            resetPhotoUpload();
+        });
+
+        function resetPhotoUpload() {
+            formUploadedPhoto = '';
+            photoFileInput.value = '';
+            document.getElementById('photoPreviewImg').src = '';
+            document.getElementById('photoPreviewWrapper').classList.add('hidden');
+            document.getElementById('photoEmptyPrompt').classList.remove('hidden');
+            document.getElementById('photoBonusBadge').textContent = '+25 Bonus Points';
+            updateSubmitButtonLabel();
+        }
+
+        const reportOverlay = document.getElementById('reportModalOverlay');
+        document.getElementById('openReportModalBtn').addEventListener('click', () => {
+            renderReportCategoryTiles();
+            updateSubmitButtonLabel();
+            reportOverlay.classList.remove('hidden');
+            reportOverlay.classList.add('flex');
+        });
+
+        function closeReportModal() {
+            reportOverlay.classList.add('hidden');
+            reportOverlay.classList.remove('flex');
+        }
+
+        document.getElementById('closeReportModalBtn').addEventListener('click', closeReportModal);
+        reportOverlay.addEventListener('click', (e) => {
+            if (e.target === reportOverlay) closeReportModal();
+        });
+
+        document.getElementById('detailModalOverlay').addEventListener('click', (e) => {
+            if (e.target.id === 'detailModalOverlay') closeDetailModal();
+        });
+
+        // Submit New Issue & Trigger Joyful Owl Celebration
+        document.getElementById('reportForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            const title = document.getElementById('issueTitleInput').value.trim();
+            const block = document.getElementById('buildingBlockInput').value.trim();
+            const room = document.getElementById('roomFloorInput').value.trim();
+            const description = document.getElementById('issueDescInput').value.trim();
+
+            if (!title || !block || !room || !description) return;
+
+            const earned = formUploadedPhoto ? 75 : 50;
+            const breakdown = formUploadedPhoto
+                ? '+50 base report + 25 snapshot bonus!'
+                : '+50 base report reward';
+
+            const newIssue = {
+                id: 'issue-' + Date.now(),
+                title,
+                category: formSelectedCategory,
+                block,
+                room,
+                description,
+                urgency: formSelectedUrgency,
+                status: 'Reported',
+                crewName: 'Awaiting Assignment',
+                crewNote: '',
+                reporter: 'Ananya (You)',
+                timeAgo: 'Just now',
+                upvotes: 1,
+                upvotedByMe: true,
+                thankedByMe: false,
+                photoUrl: formUploadedPhoto
+            };
+
+            issues.unshift(newIssue);
+            reportsSubmittedCount += 1;
+            carePoints += earned;
+            updatePointsUI();
+
+            // Reset filters so the newly submitted report is immediately visible at top
+            selectedStatusFilter = 'ALL';
+            selectedCategoryFilter = 'ALL';
+            document.querySelectorAll('.status-filter-btn').forEach((b, i) => {
+                b.className = i === 0
+                    ? 'status-filter-btn pill-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-lavender text-navy border-2 border-navy shadow-soft whitespace-nowrap'
+                    : 'status-filter-btn pill-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-purewhite text-muted border border-lavender whitespace-nowrap';
+            });
+
+            renderCategoryFilterBar();
+            renderFeed();
+
+            // Reset form and close report sheet
+            document.getElementById('reportForm').reset();
+            resetPhotoUpload();
+            closeReportModal();
+
+            // Show celebration popup with pastel confetti
+            triggerCelebration(earned, breakdown);
+        });
+
+        // 12. Celebration Popup & Pastel Confetti
+        function triggerCelebration(points, breakdownText) {
+            document.getElementById('celebrationPointsEarned').textContent = `+${points} Care Points!`;
+            document.getElementById('celebrationBreakdown').textContent = breakdownText;
+
+            const confettiContainer = document.getElementById('confettiContainer');
+            confettiContainer.innerHTML = '';
+            const pastelHexes = ['#E9DDF8', '#DCEEFF', '#FFE2D1', '#DDF3E4', '#FFF1C9', '#8B6EC9', '#E07A4B'];
+
+            for (let i = 0; i < 24; i++) {
+                const piece = document.createElement('span');
+                piece.className = 'confetti-piece';
+                piece.style.left = `${Math.random() * 100}%`;
+                piece.style.top = `${Math.random() * 25}%`;
+                piece.style.backgroundColor = pastelHexes[i % pastelHexes.length];
+                piece.style.animationDelay = `${Math.random() * 0.35}s`;
+                confettiContainer.appendChild(piece);
+            }
+
+            const overlay = document.getElementById('celebrationOverlay');
+            overlay.classList.remove('hidden');
+            overlay.classList.add('flex');
+        }
+
+        document.getElementById('closeCelebrationBtn').addEventListener('click', () => {
+            const overlay = document.getElementById('celebrationOverlay');
+            overlay.classList.add('hidden');
+            overlay.classList.remove('flex');
+        });
+
+        // 13. Care Points & Sticker Book Modal
+        function renderStickers() {
+            const stickers = [
+                {
+                    name: 'First Spotter',
+                    desc: 'Reported your first campus issue',
+                    unlocked: reportsSubmittedCount >= 1,
+                    bg: 'bg-lavender'
+                },
+                {
+                    name: 'Snapshot Pro',
+                    desc: 'Attached a photo to help the crew',
+                    unlocked: issues.some(i => i.photoUrl !== ''),
+                    bg: 'bg-peach'
+                },
+                {
+                    name: 'Crew Cheerleader',
+                    desc: 'Sent thanks on a fixed issue',
+                    unlocked: thanksSentCount >= 1,
+                    bg: 'bg-mint'
+                },
+                {
+                    name: 'Fix-It Scout',
+                    desc: 'Reached 200+ Care Points',
+                    unlocked: carePoints >= 200,
+                    bg: 'bg-babyblue'
+                }
+            ];
+
+            document.getElementById('stickerGrid').innerHTML = stickers.map(s => `
+                <div class="rounded-2xl p-3 border-2 border-purewhite ${s.unlocked ? s.bg : 'bg-purewhite opacity-60'}">
+                    <div class="flex items-center justify-between mb-1">
+                        <span class="text-xs font-extrabold text-navy">${s.name}</span>
+                        <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-purewhite text-navy">
+                            ${s.unlocked ? 'Unlocked' : 'Locked'}
+                        </span>
+                    </div>
+                    <p class="text-[11px] font-semibold text-muted leading-snug">${s.desc}</p>
+                </div>
+            `).join('');
+        }
+
+        const pointsOverlay = document.getElementById('pointsModalOverlay');
+        document.getElementById('openPointsModalBtn').addEventListener('click', () => {
+            updatePointsUI();
+            renderStickers();
+            pointsOverlay.classList.remove('hidden');
+            pointsOverlay.classList.add('flex');
+        });
+
+        document.getElementById('closePointsModalBtn').addEventListener('click', () => {
+            pointsOverlay.classList.add('hidden');
+            pointsOverlay.classList.remove('flex');
+        });
+
+        pointsOverlay.addEventListener('click', (e) => {
+            if (e.target === pointsOverlay) {
+                pointsOverlay.classList.add('hidden');
+                pointsOverlay.classList.remove('flex');
+            }
+        });
+
+        // 14. Utility & Initial Render
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        updatePointsUI();
+        renderCategoryFilterBar();
+        renderFeed();
+    </script>
+</body>
+</html>
